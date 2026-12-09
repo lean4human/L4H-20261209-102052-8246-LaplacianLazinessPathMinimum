@@ -9,5 +9,36 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-102052-8246-LaplacianLazinessPathMinimum",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every positive integer $n$ and every simple unweighted graph $G$ on $n$ vertices, does $\\operatorname{tr}(\\widehat M_{P_n})\\le\\operatorname{tr}(\\widehat M_G)$ hold?",
+          "title": "Mohan–Tamon–Xu–Zhan’s Path-Minimum Question for Laplacian Laziness",
+          "value": "The comparison asks whether path geometry yields a universal lower bound on the sum of long-time average quantum return probabilities at fixed graph order."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$ 和每个 $n$ 顶点的无权简单图 $G$，是否都有 $\\operatorname{tr}(\\widehat M_{P_n})\\le\\operatorname{tr}(\\widehat M_G)$？",
+          "title": "Mohan、Tamon、Xu 与 Zhan 关于路径能否使拉普拉斯惰性最小的问题",
+          "value": "此比较考察在顶点数固定时，路径结构能否给出量子游走长期平均返回概率之和的普适下界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Amulya Mohan",
+          "Christino Tamon",
+          "Yichi Xu",
+          "Hanmeng Zhan"
+        ],
+        "locator": "arXiv:2608.20739v1, §8(ii), printed and PDF p. 46. Definitions in §1, p. 2, and path trace in Theorem 2.9, p. 7.",
+        "path": "README.md",
+        "prior_credit": "The authors pose the question in §8(ii) and state the path trace in Theorem 2.9 using Godsil’s average mixing formula in Theorem 2.8. TrureTuring subsequently refuted the question with the Cartesian product $\\overline{P_8}\\square K_2$, whose laziness is $11/8$, compared with $23/16$ for $P_{16}$.",
+        "revision": "981d1c504a85dca0ede2d3fb540dd216601991b6",
+        "sha256": "d72f9b9d98040e9ef997f3b625db157422493f9b8feec5c6d37c176c51d962d7"
+      },
+      "state": "preparing",
+      "target_digest": "461c582ee2a9ffc7f893d00f4fa574ed930d45eb3571d1a847ac5429cfb03432"
+    }
+  }
 }
