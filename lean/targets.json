@@ -24,6 +24,30 @@
           "value": "此比较考察在顶点数固定时，路径结构能否给出量子游走长期平均返回概率之和的普适下界。"
         }
       },
+      "review": {
+        "boundary_cases": "The singleton path is admissible and has laziness one. Repeated eigenvalues share a single full projector. The comparison permits equality.",
+        "correspondence": {
+          "conclusion": "For each order and each graph of that order, the path trace stands on the left of a weak upper comparison by the graph trace.",
+          "correspondence": "The Fin n carrier, spectral grouping, entrywise squares and common trace semantics express the paper's comparison and preserve it under vertex relabeling.",
+          "definitions": "The real graph Laplacian is D minus A. Orthogonal projectors onto full eigenspaces are squared entrywise, summed over distinct eigenvalues, and traced.",
+          "hypotheses": "The order is a positive natural number and the graph is any simple unweighted graph of that order. Disconnected graphs are included.",
+          "reviewer": "site-review-6N0BecMvCeGqKvGqs-btspeHMFEJJMOp0HbDDq_9OpY",
+          "scope": "The statement is the full §8(ii) path-minimum question. The double-star maximum, equality classes, vertex weights and other walk matrices occur in separate questions.",
+          "source_statement": "Mohan, Tamon, Xu and Zhan, Laziness of Quantum Walks on Graphs, arXiv:2608.20739v1, §8(ii), printed and PDF page 46, with §1 on page 2."
+        },
+        "dependencies": "The frozen statement relies on Mathlib's simple graphs, real Laplacian, Hermitian eigendata, entrywise product and trace.",
+        "domains": "The inputs range over positive natural orders and all simple graphs on Fin n. The matrix entries, eigenvalues and the compared traces are real.",
+        "evidence": {
+          "audit_sha256": "7d5d3dc48f398a6a1b98d626f8e444b56807b28f4f1b4645b5a39449c3f1f8ab",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3361824691c815cda9684ce77f4367d896ca5e997f809d4b22cf4abd0665a551"
+        },
+        "nonvacuity": "For every positive order the path itself is admissible, and the edgeless graph is another admissible graph when the order is at least two.",
+        "preparer": "site-publication-981d1c504a85dca0ede2d3fb540dd216601991b6",
+        "reviewer": "site-review-6N0BecMvCeGqKvGqs-btspeHMFEJJMOp0HbDDq_9OpY",
+        "source_sha256": "d72f9b9d98040e9ef997f3b625db157422493f9b8feec5c6d37c176c51d962d7",
+        "target_digest": "461c582ee2a9ffc7f893d00f4fa574ed930d45eb3571d1a847ac5429cfb03432"
+      },
       "source": {
         "authors": [
           "Amulya Mohan",
@@ -37,7 +61,7 @@
         "revision": "981d1c504a85dca0ede2d3fb540dd216601991b6",
         "sha256": "d72f9b9d98040e9ef997f3b625db157422493f9b8feec5c6d37c176c51d962d7"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "461c582ee2a9ffc7f893d00f4fa574ed930d45eb3571d1a847ac5429cfb03432"
     }
   }

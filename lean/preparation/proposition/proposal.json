@@ -1,0 +1,102 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n\\ge 1$ and let $G$ be any simple unweighted graph on $n$ vertices.",
+      "id": "finite-simple-graphs",
+      "lean_fragment": "∀ n : ℕ, 1 ≤ n → ∀ (G : SimpleGraph (Fin n)) [DecidableRel G.Adj],",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $L_G=D_G-A_G$ for its real Laplacian, where $D_G$ is the diagonal degree matrix and $A_G$ is the adjacency matrix.",
+      "id": "real-laplacian",
+      "lean_fragment": "  let L := G.lapMatrix ℝ\n  let hL : L.IsHermitian := G.isHermitian_lapMatrix ℝ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each distinct eigenvalue $\\lambda$ of $L_G$, let $E_\\lambda$ be the orthogonal projector onto the full $\\lambda$-eigenspace.",
+      "id": "full-eigenspace-projectors",
+      "lean_fragment": "  let hL := G.isHermitian_lapMatrix ℝ\n  exact ∑ i with hL.eigenvalues i = θ,\n    Matrix.vecMulVec ⇑(hL.eigenvectorBasis i) ⇑(hL.eigenvectorBasis i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\widehat M_G=\\sum_\\lambda E_\\lambda\\circ E_\\lambda,\n\\qquad\n\\operatorname{tr}(\\widehat M_G)=\\sum_{v\\in V(G)}\\sum_\\lambda(E_\\lambda)_{vv}^{2}.",
+      "id": "average-mixing-trace",
+      "lean_fragment": "  exact Matrix.trace (∑ θ ∈ Finset.univ.image hL.eigenvalues,\n    mohanLaplacianProjector G θ ⊙ mohanLaplacianProjector G θ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every positive integer $n$ and every simple unweighted graph $G$ on $n$ vertices, does $\\operatorname{tr}(\\widehat M_{P_n})\\le\\operatorname{tr}(\\widehat M_G)$ hold?",
+      "id": "path-comparison",
+      "lean_fragment": "    mohanLaplacianLaziness (SimpleGraph.pathGraph n) ≤ mohanLaplacianLaziness G",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-981d1c504a85dca0ede2d3fb540dd216601991b6",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean statement expresses the full weak comparison at every positive order, using the trace of the Laplacian average mixing matrix.",
+      "credit": "Amulya Mohan, Christino Tamon, Yichi Xu and Hanmeng Zhan pose the question in §8(ii) and state the path trace in Theorem 2.9. TrureTuring supplies the subsequent sixteen-vertex counterexample.",
+      "motivation": "The authors ask whether paths attain the smallest sum of long-run quantum return probabilities among all graphs of the same order.",
+      "statement": "For every positive integer $n$ and every simple unweighted graph $G$ on $n$ vertices, does $\\operatorname{tr}(\\widehat M_{P_n})\\le\\operatorname{tr}(\\widehat M_G)$ hold?",
+      "title": "Mohan–Tamon–Xu–Zhan’s Path-Minimum Question for Laplacian Laziness"
+    },
+    "zh": {
+      "contribution": "冻结 Lean 目标使用拉普拉斯平均混合矩阵的迹，保留所有正阶、所有同阶简单图及允许并列的弱不等式。",
+      "credit": "Amulya Mohan、Christino Tamon、Yichi Xu 与 Hanmeng Zhan 提出第 8 节第 (ii) 问，并在定理 2.9 给出路径的惰性。十六顶点反例来自后续 TrureTuring 工作。",
+      "motivation": "作者根据至多九个顶点的图的数据，询问路径能否在同阶图中使长期平均量子返回概率之和达到最小。",
+      "statement": "对每个正整数 $n$ 和每个 $n$ 顶点的无权简单图 $G$，是否都有 $\\operatorname{tr}(\\widehat M_{P_n})\\le\\operatorname{tr}(\\widehat M_G)$？",
+      "title": "Mohan、Tamon、Xu 与 Zhan 关于路径能否使拉普拉斯惰性最小的问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-102052-8246-LaplacianLazinessPathMinimum",
+  "review_scope": {
+    "boundary_cases": "The singleton path is admissible and has laziness one. Repeated eigenvalues share a single full projector. The comparison permits equality.",
+    "correspondence": {
+      "conclusion": "For each order and each graph of that order, the path trace stands on the left of a weak upper comparison by the graph trace.",
+      "correspondence": "The Fin n carrier, spectral grouping, entrywise squares and common trace semantics express the paper's comparison and preserve it under vertex relabeling.",
+      "definitions": "The real graph Laplacian is D minus A. Orthogonal projectors onto full eigenspaces are squared entrywise, summed over distinct eigenvalues, and traced.",
+      "hypotheses": "The order is a positive natural number and the graph is any simple unweighted graph of that order. Disconnected graphs are included.",
+      "reviewer": "site-review-6N0BecMvCeGqKvGqs-btspeHMFEJJMOp0HbDDq_9OpY",
+      "scope": "The statement is the full §8(ii) path-minimum question. The double-star maximum, equality classes, vertex weights and other walk matrices occur in separate questions.",
+      "source_statement": "Mohan, Tamon, Xu and Zhan, Laziness of Quantum Walks on Graphs, arXiv:2608.20739v1, §8(ii), printed and PDF page 46, with §1 on page 2."
+    },
+    "dependencies": "The frozen statement relies on Mathlib's simple graphs, real Laplacian, Hermitian eigendata, entrywise product and trace.",
+    "domains": "The inputs range over positive natural orders and all simple graphs on Fin n. The matrix entries, eigenvalues and the compared traces are real.",
+    "nonvacuity": "For every positive order the path itself is admissible, and the edgeless graph is another admissible graph when the order is at least two.",
+    "preparer": "site-publication-981d1c504a85dca0ede2d3fb540dd216601991b6",
+    "reviewer": "site-review-6N0BecMvCeGqKvGqs-btspeHMFEJJMOp0HbDDq_9OpY",
+    "source_sha256": "d72f9b9d98040e9ef997f3b625db157422493f9b8feec5c6d37c176c51d962d7",
+    "target_digest": "461c582ee2a9ffc7f893d00f4fa574ed930d45eb3571d1a847ac5429cfb03432"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Amulya Mohan",
+      "Christino Tamon",
+      "Yichi Xu",
+      "Hanmeng Zhan"
+    ],
+    "locator": "arXiv:2608.20739v1, §8(ii), printed and PDF p. 46. Definitions in §1, p. 2, and path trace in Theorem 2.9, p. 7.",
+    "path": "README.md",
+    "prior_credit": "The authors pose the question in §8(ii) and state the path trace in Theorem 2.9 using Godsil’s average mixing formula in Theorem 2.8. TrureTuring subsequently refuted the question with the Cartesian product $\\overline{P_8}\\square K_2$, whose laziness is $11/8$, compared with $23/16$ for $P_{16}$.",
+    "revision": "981d1c504a85dca0ede2d3fb540dd216601991b6",
+    "sha256": "d72f9b9d98040e9ef997f3b625db157422493f9b8feec5c6d37c176c51d962d7"
+  },
+  "source_digest": "d72f9b9d98040e9ef997f3b625db157422493f9b8feec5c6d37c176c51d962d7",
+  "sources": {
+    "README.md": {
+      "sha256": "d72f9b9d98040e9ef997f3b625db157422493f9b8feec5c6d37c176c51d962d7"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Matrix.Spectrum\nimport Mathlib.Combinatorics.SimpleGraph.Hasse\nimport Mathlib.Combinatorics.SimpleGraph.LapMatrix\nimport Mathlib.LinearAlgebra.Matrix.Hadamard\nimport Mathlib.LinearAlgebra.Matrix.Trace\n\nopen scoped BigOperators Matrix\n\n/-- The real Laplacian spectral projector onto the whole eigenspace at `θ`. -/\nnoncomputable def mohanLaplacianProjector {n : ℕ} (G : SimpleGraph (Fin n))\n    [DecidableRel G.Adj] (θ : ℝ) : Matrix (Fin n) (Fin n) ℝ := by\n  classical\n  let hL := G.isHermitian_lapMatrix ℝ\n  exact ∑ i with hL.eigenvalues i = θ,\n    Matrix.vecMulVec ⇑(hL.eigenvectorBasis i) ⇑(hL.eigenvectorBasis i)\n\n/-- The unnormalized trace of the average mixing matrix for `L = D - A`. -/\nnoncomputable def mohanLaplacianLaziness {n : ℕ} (G : SimpleGraph (Fin n))\n    [DecidableRel G.Adj] : ℝ := by\n  classical\n  let L := G.lapMatrix ℝ\n  let hL : L.IsHermitian := G.isHermitian_lapMatrix ℝ\n  exact Matrix.trace (∑ θ ∈ Finset.univ.image hL.eigenvalues,\n    mohanLaplacianProjector G θ ⊙ mohanLaplacianProjector G θ)\n\n/-- Mohan, Tamon, Xu and Zhan, arXiv:2608.20739v1, Section 8(ii). -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n → ∀ (G : SimpleGraph (Fin n)) [DecidableRel G.Adj],\n    mohanLaplacianLaziness (SimpleGraph.pathGraph n) ≤ mohanLaplacianLaziness G\n",
+    "state": "preparing",
+    "target_digest": "461c582ee2a9ffc7f893d00f4fa574ed930d45eb3571d1a847ac5429cfb03432"
+  },
+  "target_id": "proposition"
+}
