@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Order zero lies outside the manuscript's positive-order convention. The only one-vertex graph is included, with zero Laplacian and laziness one.",
+      "clause": "finite-simple-graphs",
+      "conclusion": "Vertex relabeling conjugates the Laplacian and its spectral projectors by a permutation matrix, so the trace of the entrywise squares is unchanged.",
+      "definitions": "SimpleGraph encodes symmetric, irreflexive adjacency with no edge weights. Each n-vertex simple graph can be relabeled onto Fin n.",
+      "dependencies": "Fin supplies the vertex carrier and its finite enumeration. Mathlib SimpleGraph supplies loopless and symmetric adjacency.",
+      "hypotheses": "The sole numeric premise is 1 ≤ n. Decidable adjacency is available classically on every graph in the question, and there is no connectivity premise.",
+      "nonvacuity": "The path, the edgeless graph, and every disconnected union with the same positive order are eligible inputs to the comparison.",
+      "quantifiers": "The outer universal binder ranges over every positive order, and the inner binder ranges over every simple graph on the corresponding Fin n.",
+      "scope_and_credit": "The words among all graphs on n vertices in §8(ii) cover this domain. The positive orders follow the use of Pₙ and its formula in Theorem 2.9.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For an edgeless graph the Laplacian is the zero matrix. Disconnected graphs retain a zero eigenvalue whose multiplicity can exceed one.",
+      "clause": "real-laplacian",
+      "conclusion": "The eigenvalues and projectors used to compute laziness are those of the real combinatorial Laplacian D minus A.",
+      "definitions": "Mathlib defines lapMatrix as degMatrix minus adjMatrix. The former places neighbor counts on the diagonal and the latter is the zero-one adjacency matrix.",
+      "dependencies": "Mathlib SimpleGraph.LapMatrix supplies lapMatrix and its Hermitian proof. The real scalar type is fixed in the definition.",
+      "hypotheses": "Symmetry follows from undirected adjacency, and the real matrix is Hermitian. No regularity or connectivity hypothesis is needed.",
+      "nonvacuity": "A graph with a single edge on two vertices has diagonal entries one and off-diagonal entries minus one, illustrating the specified operator.",
+      "quantifiers": "The same matrix construction applies to each admissible graph, including each path used for comparison at the same order.",
+      "scope_and_credit": "Section 1 on page 2 assigns the Laplacian as the walk generator. Section 8(v) asks separate questions with other matrices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An eigenvalue of multiplicity one has a rank-one projector. If the entire Laplacian is zero, the zero-eigenspace projector is the identity.",
+      "clause": "full-eigenspace-projectors",
+      "conclusion": "The grouped sum constructs one full projector before the entrywise square, including the cross terms within repeated eigenspaces.",
+      "definitions": "Each real basis vector contributes its rank-one outer product. Summing over the filtered orthonormal basis gives the orthogonal projector onto the whole eigenspace.",
+      "dependencies": "Mathlib Matrix.Spectrum supplies the matched eigenvalues and eigenvectorBasis. Matrix.vecMulVec computes the outer product over the reals.",
+      "hypotheses": "The Laplacian is real symmetric, so its Hermitian proof provides a full orthonormal eigenbasis with corresponding real eigenvalues.",
+      "nonvacuity": "For a graph with several components all independent zero eigenvectors contribute to the single projector for eigenvalue zero.",
+      "quantifiers": "For a fixed graph and value θ, the sum ranges over every index of the orthonormal eigenbasis whose eigenvalue is exactly θ.",
+      "scope_and_credit": "Section 1 on page 2 specifies the orthogonal projection onto the λ-eigenspace in the expansion of the average mixing matrix.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For the edgeless n-vertex graph the only projector is the identity and the trace is n. This also yields laziness one for the singleton graph.",
+      "clause": "average-mixing-trace",
+      "conclusion": "Linearity of the trace gives the stated sum over vertices and eigenvalues of squared projector diagonal entries.",
+      "definitions": "The Hadamard product squares the entries of each full projector. Taking the trace selects and sums the diagonal entries without vertex weights or normalization.",
+      "dependencies": "The calculation uses Finset.image for distinct values, Matrix Hadamard multiplication for the entrywise square, and Matrix.trace for the diagonal sum.",
+      "hypotheses": "The eigenvalues and projectors refer to the same real Laplacian, with the spectral data finite because the graph has finite order.",
+      "nonvacuity": "The edge graph has two spectral projectors with both diagonal entries one half and therefore yields laziness one.",
+      "quantifiers": "The image of the eigenbasis index set lists every distinct Laplacian eigenvalue once, and the trace sums over all vertices of Fin n.",
+      "scope_and_credit": "Section 1 on page 2 calls this trace laziness. The vertex weighting proposed later in §8(iv) is a separate question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At order one both sides are equal. At every order the comparator G equal to Pₙ gives equality, which the weak comparison must permit.",
+      "clause": "path-comparison",
+      "conclusion": "The path value occurs on the left of ≤, so the positive assertion asks whether the path attains a minimum and permits ties.",
+      "definitions": "Mathlib pathGraph joins exactly consecutive vertex numbers, as pathGraph_adj states. Both sides use the same Laplacian laziness function.",
+      "dependencies": "The path comes from Mathlib SimpleGraph.Hasse and the invariant is computed by the preceding definitions. The frozen target uses no external refutation module.",
+      "hypotheses": "The path itself is an eligible comparator and graphs may be disconnected. The comparison has no strictness or uniqueness premise.",
+      "nonvacuity": "Theorem 2.9 gives the P₁₆ value 23/16. A same-order graph with smaller trace suffices to refute the universally quantified assertion.",
+      "quantifiers": "The weak inequality is required for every graph at each positive order, with both sides on the same carrier Fin n.",
+      "scope_and_credit": "Mohan, Tamon, Xu and Zhan pose §8(ii) and give the path formula in Theorem 2.9. The TrureTuring counterexample is subsequent work.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3361824691c815cda9684ce77f4367d896ca5e997f809d4b22cf4abd0665a551",
+  "repository": "lean4human/L4H-20261209-102052-8246-LaplacianLazinessPathMinimum",
+  "reviewer_operation": "site-review-6N0BecMvCeGqKvGqs-btspeHMFEJJMOp0HbDDq_9OpY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "In arXiv v1 §1 on page 2 the authors define laziness as the trace of the average mixing matrix of the Laplacian walk and express that matrix as the sum of entrywise squares of full spectral projectors. Section 8(ii) on page 46 asks whether the path is one of the minimizers among all graphs at each order. The context explicitly includes disconnected graphs, and Theorem 2.9 on page 7 uses positive path orders. The frozen manuscript and target use D minus A, all finite simple unweighted graphs of each positive order and the same-order path as the left side of a weak inequality. Any such graph can be relabeled onto Fin n: permutation conjugation carries each full spectral projector to the relabeled projector and permutes its squared diagonal entries, leaving the trace invariant. The eigenbasis filter groups repeated eigenvalues before squaring and Finset.image counts each value once. This retains every mathematical condition of §8(ii). The paper supplies the question and path formula. The later TrureTuring result supplies the counterexample.",
+  "source_digest": "d72f9b9d98040e9ef997f3b625db157422493f9b8feec5c6d37c176c51d962d7",
+  "target_id": "proposition"
+}
